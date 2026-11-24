@@ -1,0 +1,22 @@
+# FindIt - Apache hardening (XAMPP)
+Options -Indexes
+ErrorDocument 403 /FindIt/403.php
+ErrorDocument 404 /FindIt/404.php
+ErrorDocument 500 /FindIt/500.php
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(self), microphone=(), camera=(self)"
+</IfModule>
+
+# Never serve source of include/database folders
+RedirectMatch 403 ^/FindIt/(includes|database|docs)/
+<FilesMatch "\.(sql|md|log|bak|ini)$">
+  Require all denied
+</FilesMatch>
+
+# Sensitive data and executable files are never served from upload storage.
+<Directory "">
+</Directory>

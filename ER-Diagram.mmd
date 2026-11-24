@@ -1,0 +1,101 @@
+erDiagram
+    users ||--o{ items : "reports"
+    users ||--o{ claims : "submits (claimant_id)"
+    users ||--o{ claims : "reviews (reviewed_by)"
+    users ||--o{ notifications : "receives"
+    users ||--o{ admin_logs : "performs"
+    users ||--o{ contact_messages : "sends"
+    categories ||--o{ items : "classifies"
+    items ||--o{ item_images : "has"
+    items ||--o{ claims : "receives"
+    items ||--o{ contact_messages : "about"
+    items ||--o{ matches : "lost side"
+    items ||--o{ matches : "found side"
+    users {
+        int user_id PK
+        varchar full_name
+        varchar email UK
+        varchar phone
+        varchar password_hash
+        enum role
+        enum status
+        varchar remember_token
+        timestamp created_at
+    }
+    categories {
+        int category_id PK
+        varchar name
+        varchar icon
+        bool is_active
+    }
+    items {
+        int item_id PK
+        int user_id FK
+        int category_id FK
+        enum report_type
+        varchar item_name
+        text description
+        varchar location
+        decimal latitude
+        decimal longitude
+        float location_accuracy
+        date event_date
+        text identifying_features
+        text additional_info
+        enum status
+        bool is_verified
+        bool is_flagged
+        datetime returned_at
+    }
+    item_images {
+        int image_id PK
+        int item_id FK
+        varchar file_name
+        bool is_primary
+    }
+    claims {
+        int claim_id PK
+        int item_id FK
+        int claimant_id FK
+        text identifying_details
+        text ownership_evidence
+        enum status
+        varchar admin_note
+        int reviewed_by FK
+        datetime reviewed_at
+    }
+    matches {
+        int match_id PK
+        int lost_item_id FK
+        int found_item_id FK
+        tinyint score
+        varchar reasons
+    }
+    notifications {
+        int notification_id PK
+        int user_id FK
+        enum type
+        varchar message
+        varchar link
+        bool is_read
+    }
+    contact_messages {
+        int message_id PK
+        int user_id FK
+        int item_id FK
+        enum kind
+        varchar name
+        varchar email
+        varchar subject
+        text message
+        bool is_resolved
+    }
+    admin_logs {
+        int log_id PK
+        int admin_id FK
+        varchar action
+        varchar target_type
+        int target_id
+        varchar details
+        varchar ip_address
+    }
